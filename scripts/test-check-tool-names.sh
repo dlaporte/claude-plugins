@@ -55,11 +55,10 @@ if printf '%s\n' "$out" | grep -q 'pinned tool app_status is never named'; then
   echo "test-check-tool-names: the reverse check reported app_status, which the fixture names" >&2
   fail=1
 fi
-# --pinned <file>: another server's list (CI runs the servicenow plugin with
-# scripts/snow-tools.txt). On a list and a plugin planted here: a misspelled
+# --pinned <file>: another server's list. On a list and a plugin planted here: a misspelled
 # name is reported against that list and the failure names it, the tool it
-# misspells is never named, and a one-word tool in backticks (snow-mcp's
-# whoami) counts as named; with the misspelling fixed the run passes; the
+# misspells is never named, and a one-word tool in backticks
+# (whoami) counts as named; with the misspelling fixed the run passes; the
 # one-word tool written without backticks is absent, so it alone is never
 # named. A missing file argument is a usage error (exit 2).
 tmp="$(mktemp -d)"

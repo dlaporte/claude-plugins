@@ -9,9 +9,9 @@
 #   - both at once fail, naming both, and nothing else;
 #   - several paths at once, a directory and two files, are each read, and a
 #     dash in one file fails naming it, the rest named in the message;
-#   - with no path, the check reads its seven default targets, the two
-#     plugins, the README, CLAUDE.md, the marketplace catalog, .github and
-#     scripts, and a dash under .github, scripts or plugins/servicenow fails;
+#   - with no path, the check reads its six default targets, the
+#     plugin, the README, CLAUDE.md, the marketplace catalog, .github and
+#     scripts, and a dash under .github, scripts or plugins/innovation-platform fails;
 #   - a missing path cannot be read (exit 2).
 # Every planted character is built from its bytes with printf, so this file
 # holds none of them itself.
@@ -87,20 +87,19 @@ expect "several clean paths" 0 "check-dashes: OK (several/skills and several/REA
 
 # The repository's default targets, each planted clean.
 plant defaults plugins/innovation-platform/skills/demo/SKILL.md 'ok\n'
-plant defaults plugins/servicenow/skills/demo/SKILL.md 'ok\n'
 plant defaults README.md 'ok\n'
 plant defaults CLAUDE.md 'ok\n'
 plant defaults .claude-plugin/marketplace.json '{}\n'
 plant defaults .github/workflows/ci.yml 'name: CI\n'
 plant defaults scripts/check.sh '# ok\n'
-targets="plugins/innovation-platform, plugins/servicenow, README.md, CLAUDE.md, .claude-plugin/marketplace.json, .github and scripts"
-expect "no path: the seven default targets" 0 "check-dashes: OK ($targets)" defaults
+targets="plugins/innovation-platform, README.md, CLAUDE.md, .claude-plugin/marketplace.json, .github and scripts"
+expect "no path: the six default targets" 0 "check-dashes: OK ($targets)" defaults
 plant defaults .github/workflows/ci.yml 'name: CI\n# a \xe2\x80\x94 b\n'
 plant defaults scripts/check.sh '# 1\xe2\x80\x932\n'
-plant defaults plugins/servicenow/skills/demo/SKILL.md 'x \xe2\x80\x94 y\n'
-expect "no path: a dash under .github, scripts and plugins/servicenow" 1 "$(
+plant defaults plugins/innovation-platform/skills/demo/SKILL.md 'x \xe2\x80\x94 y\n'
+expect "no path: a dash under .github, scripts and plugins/innovation-platform" 1 "$(
   echo ".github/workflows/ci.yml:2:# a $em b"
-  echo "plugins/servicenow/skills/demo/SKILL.md:1:x $em y"
+  echo "plugins/innovation-platform/skills/demo/SKILL.md:1:x $em y"
   echo "scripts/check.sh:1:# 1${en}2"
   echo "$refusal $targets. $remedy"
 )" defaults
@@ -108,4 +107,4 @@ expect "no path: a dash under .github, scripts and plugins/servicenow" 1 "$(
 expect "a missing path" 2 "check-dashes: no such file or directory: absent" dashes absent
 
 [ "$fail" -eq 0 ] || exit 1
-echo "test-check-dashes: OK ($n cases: a clean tree with look-alikes passes; an em dash, an en dash and both are each reported by file:line, nothing else, in one path, several or the seven default targets)"
+echo "test-check-dashes: OK ($n cases: a clean tree with look-alikes passes; an em dash, an en dash and both are each reported by file:line, nothing else, in one path, several or the six default targets)"
