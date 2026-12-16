@@ -183,7 +183,7 @@ builder from the checkout rather than the mirror, which publishes only
 after the platform's main branch CI runs, so it is the parity run's one
 form at a release commit before the tag.
 
-No file under either plugin, and neither this file, the repository's
+No file under the plugin, and neither this file, the repository's
 `README.md`, the marketplace catalog, the CI workflow under `.github` nor
 anything under `scripts/` (whose messages operators read in CI's logs), may
 hold an em dash (U+2014) or an en dash (U+2013): write a colon, a semicolon,

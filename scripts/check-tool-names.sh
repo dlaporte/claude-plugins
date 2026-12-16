@@ -12,14 +12,12 @@
 #   --partial  skips the reverse check, for a tree that is not the whole
 #              plugin (the fixture scripts/test-check-tool-names.sh runs).
 #   --pinned   checks against <file>, another server's tool names one per
-#              line, instead of scripts/platform-tools.txt (the servicenow
-#              plugin's is scripts/snow-tools.txt; its header says how it
-#              was written).
+#              line, instead of scripts/platform-tools.txt.
 #
 # A pinned tool counts as named when any checked span below names it: a
 # snake_case name in backticks, a name on a front-matter description: line,
 # or a call in a fenced code block. A pinned tool whose name is one word
-# (snow-mcp's whoami) has no underscore for these to find: each place it
+# (whoami, say) has no underscore for these to find: each place it
 # stands alone in backticks names it.
 #
 # What counts as a tool name. In the plugin's Markdown, a snake_case name in
